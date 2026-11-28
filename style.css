@@ -1,0 +1,79 @@
+/* Etude : le site. Mêmes couleurs que l'appli (papier et encre / salle de concert).
+   Aucune bibliothèque, aucun traceur, polices servies par le site lui-même. */
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("polices/fraunces-latin-opsz-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("polices/hanken-grotesk-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #efe8da;
+  --paper: #fdfaf3;
+  --ink: #1c1a17;
+  --ink-2: #57514a;
+  --rule: #d6ccb8;
+  --accent: #1e3a63;
+  --accent-ink: #f8f3e8;
+  --second: #9a3b2f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12100d;
+    --paper: #1a1713;
+    --ink: #efe6d4;
+    --ink-2: #b5a995;
+    --rule: #37302a;
+    --accent: #9dbbe4;
+    --accent-ink: #10151d;
+    --second: #c9a45c;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.0625rem/1.6 "Hanken Grotesk", system-ui, sans-serif;
+}
+a { color: var(--accent); text-underline-offset: 0.15em; }
+h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 600; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 0.5rem; }
+h2 { font-size: 1.5rem; margin: 2.5rem 0 0.75rem; }
+h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+
+.haut {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  max-width: 52rem; margin: 0 auto; padding: 1rem;
+}
+.marque { display: flex; align-items: center; gap: 0.6rem; color: var(--ink); text-decoration: none;
+  font-family: "Fraunces", Georgia, serif; font-size: 1.35rem; font-weight: 600; }
+.marque img { width: 36px; height: 36px; border-radius: 8px; }
+.haut nav { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.95rem; }
+
+main { max-width: 52rem; margin: 0 auto; padding: 0 1rem 3rem; }
+.feuille {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+.chapeau { font-size: 1.2rem; color: var(--ink-2); margin: 0 0 1.5rem; }
+.date { color: var(--ink-2); font-size: 0.95rem; }
+
+.points { list-style: none; padding: 0; display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.points li { border-top: 3px solid var(--second); padding-top: 0.6rem; }
+.points strong { display: block; font-family: "Fraunces", Georgia, serif; font-size: 1.1rem; }
+
+.encadre { border-left: 4px solid var(--accent); padding: 0.25rem 0 0.25rem 1rem; margin: 1.5rem 0; }
+
+.bas { max-width: 52rem; margin: 0 auto; padding: 1rem 1rem 2rem; color: var(--ink-2); font-size: 0.9rem;
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
